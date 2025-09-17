@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently -n plugin,next 'npm run build:plugin -- --watch --define:SITE_URL=\\\"http://localhost:3000\\\"' 'next dev'",
+    "dev": "concurrently -n plugin,next \"cross-env npm run build:plugin -- --watch --define:SITE_URL=\"http://localhost:3000\"\" \"next dev\"",
     "start": "next start",
-    "build": "concurrently -n plugin,next 'npm run build:plugin -- --define:SITE_URL=\\\"$npm_package_config_siteURL\\\"' 'next build'",
+    "build": "concurrently -n plugin,next \"cross-env npm run build:plugin -- --define:SITE_URL=\"%npm_package_config_siteURL%\"\" \"next build\"",
     "lint": "next lint",
-    "build:plugin": "esbuild plugin/code.ts --bundle --target=es6 --loader:.svg=text --outfile=plugin/dist/code.js",
+    "build:plugin": "if not exist plugin\\dist mkdir plugin\\dist && npx esbuild plugin/code.ts --bundle --target=es6 --loader:.svg=text --outfile=plugin/dist/code.js",
     "build:next": "next build",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write ."
@@ -33,7 +33,8 @@
     "zod": "^3.21.4"
   },
   "devDependencies": {
-    "concurrently": "^8.2.0"
+    "concurrently": "^8.2.0",
+    "cross-env": "^10.0.0"
   },
   "config": {
     "siteURL": "https://test-ai-plugin-template.vercel.app/"

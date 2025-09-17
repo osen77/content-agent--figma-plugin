@@ -1,0 +1,14 @@
+{
+  "name": "content-agent-test",
+  "version": "1.0.0",
+  "description": "Content agent test",
+  "main": "code.js",
+  "scripts": {
+    "build": "esbuild code.ts --bundle --outfile=dist/code.js --define:SITE_URL='\"http://localhost:3000\"'"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.74.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.0.0"
+  }
+}
